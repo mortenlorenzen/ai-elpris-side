@@ -1,7 +1,7 @@
 *Projekt: Elpris-siden*\
 *Dokument: ai-elpris-side*\
 *Forfatter: Claude, til godkendelse af Morten L.*\
-*Opdateret: 2026-10-28*\
+*Opdateret: 2026-12-10*\
 *Mønster: repo-docs 3*
 
 # Elpris-siden
@@ -51,13 +51,13 @@ AI-agenterne i softwarekontoret skriver koden og reviewer den. Morten beskriver 
 | `test/data/` | Gemte svar fra API'et og deres [README](../test/data/README.md) |
 | `tools/hent-priser.js` | Henter priserne til `data/priser.js`, som ikke committes |
 | `tools/hent-testdata.js` | Henter testdata fra API'et |
-| `.github/workflows/` | CI med `node --test`, workflowet `pages`, der henter priserne og udgiver siden hver time, og workflowet, der starter kontorets `fletning` |
+| `.github/workflows/` | CI med `node --test`, workflowet `pages`, der henter priserne og udgiver siden ved push til `main` eller i hånden, og workflowet, der starter kontorets `fletning` |
 
 Tabellen har en række pr. time og kolonnerne Time, DK1 Vest og DK2 Øst, hver uden og med moms. Negative priser står med minus og i grønt, og under overskriften står, hvornår priserne er hentet.
 
 ### Fælles kerne
 
-- **Dataflow:** Energi Data Service → workflowet `pages` (hver time) → `data/priser.js` → `src/prices.js` → tabellen på GitHub Pages.
+- **Dataflow:** Energi Data Service → workflowet `pages` (ved push eller i hånden) → `data/priser.js` → `src/prices.js` → tabellen på GitHub Pages.
 - **Fejl:** er dagens priser ikke offentliggjort, eller er priserne ikke hentet, viser siden en besked i stedet for tabellen. Er priserne hentet en anden dag, står datoen ved hentetidspunktet.
 - **Test:** testene kører i CI på hver PR med Node 22. De dækker timepris som gennemsnit, moms på positive og negative priser, manglende kvarterer, sommertid og vintertid, dansk dato omkring midnat, adressen til API'et, datafilen og tal med komma. Testdata er svar for 25. og 27. oktober 2026, gemt uændret, og en test tjekker felterne i hver række.
 
@@ -68,7 +68,7 @@ node --test                  # testene, Node 22
 node tools/hent-priser.js    # hent priserne til data/priser.js
 ```
 
-Åbn derefter `index.html` i en browser. Siden ligger også på GitHub Pages, hvor priserne hentes hver time. Fjord-udgaven af denne side laves i hånden i `docs/_kilde/ai-elpris-side.body.html` og bygges med `python3 docs/byg-visuals.py`.
+Åbn derefter `index.html` i en browser. Siden ligger også på GitHub Pages, hvor priserne hentes, når siden udgives. Kørslen hver time er slået fra, fordi siden er et øveprojekt, så priserne kan være gamle. Fjord-udgaven af denne side laves i hånden i `docs/_kilde/ai-elpris-side.body.html` og bygges med `python3 docs/byg-visuals.py`.
 
 ## 5. Status / Hvor langt
 
@@ -76,7 +76,7 @@ Skelettet og hentningen til GitHub Pages er flettet. To krav mangler.
 
 | Krav | Status |
 |---|---|
-| Dagens priser for DK1 og DK2 | Lavet og prøvet mod gemte svar fra API'et. Hentes hver time til GitHub Pages |
+| Dagens priser for DK1 og DK2 | Lavet og prøvet mod gemte svar fra API'et. Hentes til GitHub Pages ved udgivelse, ikke længere hver time |
 | Med og uden moms | Lavet |
 | De billigste timer markeret | Mangler |
 | Morgendagens priser, når de er offentliggjort | Mangler |

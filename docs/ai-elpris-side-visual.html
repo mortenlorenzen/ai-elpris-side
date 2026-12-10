@@ -191,7 +191,7 @@ footer { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--line-2
 <section id="byggeklodser">
   <div class="sec-head"><div class="numeral">3</div><div>
     <div class="kicker">Byggeklodser / Hvad</div><h2>Én beregning, to brugere</h2>
-    <p class="lede">Siden og testene bruger den samme beregning i <code>src/prices.js</code>. Siden får priserne fra Energi Data Service hver time, og testene får gemte svar.</p>
+    <p class="lede">Siden og testene bruger den samme beregning i <code>src/prices.js</code>. Siden får priserne fra Energi Data Service, når den udgives, og testene får gemte svar.</p>
   </div></div>
 
   <figure class="figure">
@@ -200,7 +200,7 @@ footer { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--line-2
       <defs>
         <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker>
       </defs>
-      <text class="elabel" x="10" y="18">siden, hver time</text>
+      <text class="elabel" x="10" y="18">siden, ved udgivelse</text>
       <text class="elabel" x="10" y="222">testene, uden net</text>
       <path class="edge" d="M160,52 L198,52" marker-end="url(#a)"/>
       <path class="edge" d="M350,52 L388,52" marker-end="url(#a)"/>
@@ -231,7 +231,7 @@ footer { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--line-2
       <tr><td><code>test/data/</code></td><td data-label="Indhold">Gemte svar fra API'et og deres <a href="../test/data/README.md">README</a></td></tr>
       <tr><td><code>tools/hent-priser.js</code></td><td data-label="Indhold">Henter priserne til <code>data/priser.js</code>, som ikke committes</td></tr>
       <tr><td><code>tools/hent-testdata.js</code></td><td data-label="Indhold">Henter testdata fra API'et</td></tr>
-      <tr><td><code>.github/workflows/</code></td><td data-label="Indhold">CI med <code>node --test</code>, workflowet <code>pages</code>, der henter priserne og udgiver siden hver time, og workflowet, der starter kontorets <code>fletning</code></td></tr>
+      <tr><td><code>.github/workflows/</code></td><td data-label="Indhold">CI med <code>node --test</code>, workflowet <code>pages</code>, der henter priserne og udgiver siden ved push til <code>main</code> eller i hånden, og workflowet, der starter kontorets <code>fletning</code></td></tr>
     </tbody>
   </table></div>
   <p>Tabellen har en række pr. time og kolonnerne Time, DK1 Vest og DK2 Øst, hver uden og med moms. Negative priser står med minus og i grønt, og under overskriften står, hvornår priserne er hentet.</p>
@@ -249,7 +249,7 @@ footer { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--line-2
   </div></div>
 <pre>node --test                  # testene, Node 22
 node tools/hent-priser.js    # hent priserne til data/priser.js</pre>
-  <p>Åbn derefter <code>index.html</code> i en browser. Siden ligger også på GitHub Pages, hvor priserne hentes hver time. Fjord-udgaven af denne side laves i hånden i <code>docs/_kilde/ai-elpris-side.body.html</code> og bygges med <code>python3 docs/byg-visuals.py</code>.</p>
+  <p>Åbn derefter <code>index.html</code> i en browser. Siden ligger også på GitHub Pages, hvor priserne hentes, når siden udgives. Kørslen hver time er slået fra, fordi siden er et øveprojekt, så priserne kan være gamle. Fjord-udgaven af denne side laves i hånden i <code>docs/_kilde/ai-elpris-side.body.html</code> og bygges med <code>python3 docs/byg-visuals.py</code>.</p>
 </section>
 
 <section id="status">
@@ -260,7 +260,7 @@ node tools/hent-priser.js    # hent priserne til data/priser.js</pre>
   <div class="table-wrap"><table class="stack">
     <thead><tr><th>Krav</th><th>Detalje</th><th style="text-align:right">Status</th></tr></thead>
     <tbody>
-      <tr><td>Dagens priser for DK1 og DK2</td><td data-label="Detalje">Prøvet mod gemte svar fra API'et. Hentes hver time til GitHub Pages</td><td class="chip-cell" data-label="Status"><span class="chip">lavet</span></td></tr>
+      <tr><td>Dagens priser for DK1 og DK2</td><td data-label="Detalje">Prøvet mod gemte svar fra API'et. Hentes til GitHub Pages ved udgivelse, ikke længere hver time</td><td class="chip-cell" data-label="Status"><span class="chip">lavet</span></td></tr>
       <tr><td>Med og uden moms</td><td data-label="Detalje">–</td><td class="chip-cell" data-label="Status"><span class="chip">lavet</span></td></tr>
       <tr><td>Test i CI</td><td data-label="Detalje">18 tests</td><td class="chip-cell" data-label="Status"><span class="chip">lavet</span></td></tr>
       <tr><td>De billigste timer markeret</td><td data-label="Detalje">–</td><td class="chip-cell" data-label="Status"><span class="chip amber">mangler</span></td></tr>
@@ -288,7 +288,7 @@ node tools/hent-priser.js    # hent priserne til data/priser.js</pre>
     <div class="f-content">
       Claude, til godkendelse af Morten L.
       <div class="f-sub">Elpris-siden</div>
-      <div class="f-path">ai-elpris-side.md · Updated 2026-10-28</div>
+      <div class="f-path">ai-elpris-side.md · Updated 2026-12-10</div>
     </div>
   </div>
 </footer>

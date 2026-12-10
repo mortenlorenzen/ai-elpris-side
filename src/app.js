@@ -1,5 +1,5 @@
 // Siden: viser dagens priser fra datafilen data/priser.js som en tabel. Energi Data Service svarer kun browsere
-// fra sine egne domæner, så filen laves af tools/hent-priser.js, på GitHub Pages hver time af en Action.
+// fra sine egne domæner, så filen laves af tools/hent-priser.js, på GitHub Pages af en Action, når siden udgives.
 // Bruger danishDate, priceTable, formatKr og danishTime fra prices.js, som indlæses før denne fil.
 
 const statusLine = document.getElementById("status");
